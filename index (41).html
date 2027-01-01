@@ -1,0 +1,789 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141115">
+<title>AZA3A LEGEND – THE SECRET FILE ☠️🔥</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Changa:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0e0d10;
+  --bg2:#17141a;
+  --surface:#1b1720;
+  --surface2:#241e2a;
+  --ink:#f5efe6;
+  --muted:#bfb4a3;
+  --gold:#d5b472;
+  --gold-soft:#a8874a;
+  --crimson:#9d3c47;
+  --border:rgba(213,180,114,.28);
+  --shadow:0 16px 40px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100dvh;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(157,60,71,.18), transparent 45%),
+    radial-gradient(circle at 85% 20%, rgba(213,180,114,.08), transparent 40%),
+    linear-gradient(170deg,var(--bg),var(--bg2),#110f14);
+  color:var(--ink);
+  font:17px/1.85 'Cairo',sans-serif;
+  text-align:center;
+  overflow-wrap:break-word;
+}
+h1,h2,h3,.brand{font-family:'Changa','Cairo',sans-serif}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+
+/* Top bar */
+#bar{
+  position:fixed;
+  top:calc(8px + env(safe-area-inset-top,0px));
+  inset-inline:10px;
+  display:flex;
+  gap:6px;
+  justify-content:center;
+  flex-wrap:wrap;
+  z-index:20;
+}
+#bar button{
+  padding:6px 13px;
+  font-size:14px;
+  min-height:38px;
+  border-radius:999px;
+  background:rgba(20,17,22,.88);
+  backdrop-filter:blur(8px);
+}
+
+/* Drawer */
+#drawerBackdrop{
+  position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:30;
+}
+#drawer{
+  position:fixed;top:0;inset-inline-end:0;width:min(84vw,330px);height:100dvh;
+  background:var(--surface);border-inline-start:1px solid var(--border);
+  z-index:31;padding:22px 16px;overflow-y:auto;text-align:right;
+  box-shadow:-12px 0 36px rgba(0,0,0,.55);
+}
+#drawer h3{margin:0 0 12px;color:var(--gold);font-size:1.15rem}
+.drawer-link{
+  display:flex;align-items:center;gap:10px;width:100%;
+  margin:6px 0;padding:10px 12px;border-radius:12px;
+  background:var(--surface2);border:1px solid rgba(213,180,114,.18);
+  color:var(--ink);font:600 15px/1.4 'Cairo',sans-serif;cursor:pointer;text-align:right;
+}
+.drawer-link:hover{border-color:var(--gold);background:rgba(213,180,114,.12)}
+
+main{
+  position:relative;z-index:1;
+  max-width:540px;margin:auto;
+  padding:calc(78px + env(safe-area-inset-top,0px)) 16px calc(68px + env(safe-area-inset-bottom,0px));
+}
+button,.btn,input{
+  font:inherit;border-radius:16px;border:1px solid var(--border);
+  padding:10px 18px;background:rgba(255,255,255,.05);color:var(--ink);
+  cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:46px;touch-action:manipulation;-webkit-tap-highlight-color:transparent;
+  transition:transform .22s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease;
+}
+button:hover,.btn:hover{border-color:var(--gold);background:rgba(213,180,114,.12);transform:translateY(-1px)}
+button:active,.btn:active{transform:scale(.98)}
+input{display:block;width:100%;min-height:52px;margin:14px auto;text-align:center;cursor:text;background:rgba(0,0,0,.35)}
+
+/* Gate */
+.stamp{
+  display:inline-block;padding:4px 14px;border:1px dashed var(--crimson);
+  color:#e49ba2;border-radius:999px;font-size:13px;letter-spacing:.5px;margin-bottom:10px;
+}
+.skull{font-size:4.2rem;line-height:1.1;margin:6px 0}
+.gate-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:22px;
+  padding:22px 18px;box-shadow:var(--shadow);margin:14px 0;
+}
+#go{width:100%;min-height:52px;background:linear-gradient(135deg,#8d3741,#5b222a);border-color:var(--gold);font-weight:700}
+#err{color:#e698a0;min-height:24px;margin:10px 0 0;font-weight:600}
+
+/* Hero */
+.hero{
+  background:linear-gradient(160deg,rgba(36,30,42,.92),rgba(20,17,22,.96));
+  border:1px solid var(--border);border-radius:26px;padding:26px 18px;box-shadow:var(--shadow);
+}
+.hero h1{margin:0;font-size:clamp(2rem,8vw,3.1rem);color:var(--gold);line-height:1.25}
+.hero .nick{font-size:1.35rem;font-weight:800;color:var(--ink);margin:4px 0 10px}
+.hero .tagline{color:var(--muted);margin:0 0 16px;font-size:1rem}
+.countdown-box{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:14px;
+}
+.cd-item{
+  background:rgba(0,0,0,.32);border:1px solid rgba(213,180,114,.22);border-radius:14px;padding:8px 4px;
+}
+.cd-item b{display:block;font-size:1.25rem;color:var(--gold);font-family:'Changa',sans-serif}
+.cd-item span{font-size:12px;color:var(--muted)}
+.quick-nav{
+  display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px;
+}
+.quick-nav button{padding:7px 12px;font-size:13.5px;min-height:38px;border-radius:999px}
+
+/* Stacked Greek-style Icon Cards */
+#icons{display:flex;flex-direction:column;align-items:center;gap:14px;margin:26px 0}
+#icons button{
+  width:min(100%,460px);
+  border-radius:20px;
+  padding:20px 16px;
+  font-size:1.25rem;
+  font-weight:700;
+  background:linear-gradient(160deg,#231d29,#17131b);
+  border:1px solid var(--border);
+  box-shadow:0 10px 26px rgba(0,0,0,.38);
+  flex-direction:column;
+  gap:6px;
+}
+#icons button:hover{
+  border-color:var(--gold);
+  box-shadow:0 14px 30px rgba(213,180,114,.14);
+  transform:translateY(-2px);
+}
+#icons span{font-size:2.6rem;line-height:1.15}
+#icons small{font-size:.82rem;color:var(--muted);font-weight:400}
+
+/* Media Bar */
+.media-strip{
+  background:var(--surface);border:1px solid var(--border);border-radius:20px;
+  padding:14px 16px;margin:18px 0;display:flex;flex-direction:column;gap:10px;
+}
+.media-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.eq{display:inline-flex;gap:3px;align-items:flex-end;height:18px}
+.eq i{display:block;width:3px;height:6px;background:var(--gold);border-radius:2px;transition:height .2s}
+.eq.on i:nth-child(1){animation:eq .7s infinite ease-in-out}
+.eq.on i:nth-child(2){animation:eq .5s .15s infinite ease-in-out}
+.eq.on i:nth-child(3){animation:eq .8s .3s infinite ease-in-out}
+@keyframes eq{0%,100%{height:5px}50%{height:18px}}
+
+/* Final Surprise */
+.surprise-wrap{
+  background:linear-gradient(155deg,rgba(157,60,71,.22),rgba(27,23,32,.95));
+  border:1px solid var(--gold);border-radius:24px;padding:24px 18px;margin:24px 0;
+}
+#surpriseBtn{
+  width:100%;min-height:60px;font-size:1.25rem;font-weight:800;
+  background:linear-gradient(135deg,#c7a25a,#8c6a2b);color:#16120c;border:none;
+}
+#giftBox{
+  margin-top:16px;padding:18px;border-radius:18px;
+  background:rgba(0,0,0,.35);border:1px dashed var(--gold);
+}
+.gift-icon{font-size:3.2rem;display:inline-block;animation:bounceGift 1.6s ease-in-out infinite}
+@keyframes bounceGift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-6px) scale(1.06)}}
+
+/* Dialog Modal */
+dialog{
+  width:min(95vw,660px);
+  max-height:84dvh;
+  padding:20px 18px;
+  border:1px solid var(--gold);
+  border-radius:24px;
+  background:linear-gradient(170deg,#1d1822,#131016);
+  color:var(--ink);
+  text-align:right;
+  box-shadow:0 24px 64px rgba(0,0,0,.75);
+  overscroll-behavior:contain;
+}
+dialog::backdrop{background:rgba(5,4,7,.82);backdrop-filter:blur(5px)}
+dialog[open]{animation:pop .28s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;border-bottom:1px solid rgba(213,180,114,.2);padding-bottom:10px;margin-bottom:14px}
+.modal-head h2{margin:0;color:var(--gold);font-size:1.3rem}
+.modal-body{max-height:58dvh;overflow-y:auto;padding-inline-end:4px}
+.modal-nav{display:flex;gap:8px;justify-content:space-between;margin-top:16px;flex-wrap:wrap}
+.modal-nav button{flex:1;min-width:110px}
+
+/* Section cards inside modal */
+.card-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:520px){.card-grid.two{grid-template-columns:1fr 1fr}}
+.info-card{background:rgba(255,255,255,.04);border:1px solid rgba(213,180,114,.2);border-radius:16px;padding:14px}
+.info-card b{color:var(--gold);display:block;margin-bottom:4px}
+.ministry-seal{
+  width:112px;height:112px;margin:0 auto 12px;border-radius:50%;
+  border:3px double var(--gold);display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle,rgba(157,60,71,.28),rgba(0,0,0,.45));
+  animation:spinSeal 18s linear infinite;
+}
+@keyframes spinSeal{0%{transform:rotate(0)}50%{transform:rotate(6deg)}100%{transform:rotate(0)}}
+.stamp-badge{
+  margin-top:14px;padding:12px 14px;border:2px solid var(--gold);border-radius:14px;
+  color:var(--gold);font-weight:800;text-align:center;background:rgba(213,180,114,.08);
+}
+.vip-card{
+  background:linear-gradient(135deg,#2a2216,#17131b 55%,#3b2d16);
+  border:2px solid var(--gold);border-radius:22px;padding:24px 18px;text-align:center;
+  position:relative;overflow:hidden;
+}
+.vip-card::after{
+  content:"";position:absolute;inset:-40% -60%;width:45%;height:200%;
+  background:linear-gradient(90deg,transparent,rgba(255,245,214,.22),transparent);
+  transform:rotate(24deg);animation:shine 4.5s infinite;
+}
+@keyframes shine{0%{left:-60%}100%{left:140%}}
+.meter-row{margin:12px 0;text-align:right}
+.meter-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:6px}
+.meter-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--crimson),var(--gold));transition:width 1s ease}
+
+/* Album */
+.album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.photo-card{
+  background:var(--surface2);border:1px solid rgba(213,180,114,.24);border-radius:16px;padding:8px;text-align:center;
+}
+.photo-frame{
+  width:100%;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:#110e14;
+  display:grid;place-items:center;cursor:pointer;position:relative;
+}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-cap{margin-top:7px;font-size:13px;color:var(--ink);font-weight:600}
+
+/* Lightbox */
+#lightbox{padding:14px;text-align:center}
+#lightbox img{max-width:100%;max-height:66dvh;border-radius:14px;display:block;margin:0 auto 10px}
+
+/* Video player */
+video.player{width:100%;max-height:52dvh;border-radius:16px;background:#09080b;display:block}
+.vid-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.vid-controls input[type="range"]{width:120px;min-height:auto;margin:0;padding:0;background:transparent}
+
+/* Floating top button */
+#toTop{
+  position:fixed;bottom:calc(16px + env(safe-area-inset-bottom,0px));inset-inline-start:14px;
+  width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;z-index:19;
+  background:rgba(27,23,32,.92);
+}
+
+@media(max-width:460px){
+  .countdown-box{grid-template-columns:repeat(2,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<div id="bar">
+  <button id="menuBtn" type="button" hidden>☰ الأقسام</button>
+  <button id="musicBtn" type="button" hidden><span class="eq" id="eq"><i></i><i></i><i></i></span> مهرجان</button>
+  <button id="shareBtn" type="button">مشاركة</button>
+  <button id="langBtn" type="button">EN</button>
+</div>
+
+<div id="drawerBackdrop" hidden></div>
+<aside id="drawer" aria-label="قائمة الأقسام" hidden>
+  <h3>📂 أقسام ملف ميدو</h3>
+  <div id="drawerList"></div>
+</aside>
+
+<main id="gate">
+  <div class="stamp">TOP SECRET // ملف سري للغاية</div>
+  <div class="skull">☠️</div>
+  <div class="gate-card">
+    <h1 style="margin:0 0 6px;color:var(--gold);font-size:1.85rem">مين عالباب يا نجم؟</h1>
+    <p style="margin:0 0 14px;color:var(--muted)">استنى يا أسطورة.. لازم تثبت إنك صاحب الملف.</p>
+    <input id="pw" type="password" autocomplete="off" placeholder="اكتب الباسورد (مثال: 1/12)">
+    <button id="go" type="button">افتح يا أسطورة</button>
+    <p id="err" role="alert"></p>
+  </div>
+</main>
+
+<main id="site" hidden>
+  <section class="hero">
+    <div class="stamp">MOHAMED REDA — MIDO — AL AZA3A</div>
+    <h1>محمد رضا</h1>
+    <div class="nick">ميدو ☠️😂</div>
+    <p class="tagline">«قصير في الطول.. طويل في الرخامة والجدعنة»</p>
+
+    <div class="countdown-box" id="countdown">
+      <div class="cd-item"><b id="cdDays">0</b><span>يوم</span></div>
+      <div class="cd-item"><b id="cdHours">0</b><span>ساعة</span></div>
+      <div class="cd-item"><b id="cdMins">0</b><span>دقيقة</span></div>
+      <div class="cd-item"><b id="cdSecs">0</b><span>ثانية</span></div>
+    </div>
+
+
+  </section>
+
+  <section class="media-strip">
+    <div class="media-row">
+      <span style="font-weight:700;color:var(--gold)">🎧 مشغل المهرجان (mahragan.mp3)</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button id="toggleMusic" type="button">تشغيل</button>
+        <button id="hideMusic" type="button">إخفاء</button>
+      </div>
+    </div>
+    <div id="musicPanel" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <label style="font-size:13px;color:var(--muted)">الصوت:</label>
+      <input id="musicVol" type="range" min="0" max="1" step="0.05" value="0.7" style="width:140px;min-height:auto;margin:0;padding:0;background:transparent">
+      <span id="musicStatus" style="font-size:13px;color:var(--muted)">متوقف (لا يعمل تلقائيًا)</span>
+    </div>
+  </section>
+
+  <section id="icons" aria-label="الأقسام الرئيسية"></section>
+
+  <section class="surprise-wrap">
+    <button id="surpriseBtn" type="button">افتح المفاجأة يا أزعة 🎁</button>
+    <div id="giftBox" hidden>
+      <div class="gift-icon">🎁</div>
+      <p id="surpriseText" style="font-size:1.15rem;font-weight:700;color:var(--gold);margin:12px 0 0"></p>
+    </div>
+  </section>
+</main>
+
+<button id="toTop" type="button" title="للأعلى" hidden>↑</button>
+
+<dialog id="modal">
+  <div class="modal-head">
+    <h2 id="modalTitle"></h2>
+    <button id="closeModal" type="button" style="min-height:38px;padding:4px 12px">✕</button>
+  </div>
+  <div class="modal-body" id="modalBody"></div>
+
+</dialog>
+
+<dialog id="lightbox">
+  <div class="modal-head">
+    <h2 id="lbTitle">معاينة الصورة</h2>
+    <button id="closeLb" type="button" style="min-height:38px;padding:4px 12px">✕</button>
+  </div>
+  <img id="lbImg" alt="">
+  <p id="lbCap" style="color:var(--gold);font-weight:700;margin:0"></p>
+</dialog>
+
+<audio id="song" src="mahragan.mp3" preload="auto" loop></audio>
+
+<script>
+const $ = s => document.querySelector(s);
+
+// Editable counters
+const CONFIG = {
+  birthdayMonth: 12, // 1/12
+  birthdayDay: 1,
+  relationsCount: 147
+};
+
+const SECTIONS = [
+  { id:'card', icon:'🪪', title:'بطاقة الأسطورة', sub:'تعريف رسمي بالنسخة الوحيدة' },
+  { id:'album', icon:'📸', title:'ألبوم الذكريات', sub:'10 صور (photo1.jpg - photo10.jpg)' },
+  { id:'cinema', icon:'🎬', title:'سينما ميدو', sub:'مشغل friend-video.mp4' },
+  { id:'awards', icon:'🏆', title:'قاعة الجوائز', sub:'7 ألقاب ذهبية مستحقة' },
+  { id:'scandals', icon:'📁', title:'ملف الفضايح', sub:'تسريبات تحت المراقبة' },
+  { id:'prestige', icon:'📊', title:'عداد الهيبة', sub:'مؤشرات الأداء الرسمية' },
+  { id:'vip', icon:'👑', title:'بطاقة VIP', sub:'MEMBER NO. 001' },
+  { id:'ministry', icon:'🏛️', title:'وزارة العلاقات الخارجية', sub:'الختم الكرتوني والبيانات' },
+  { id:'archive', icon:'🗂️', title:'أرشيف البنات', sub:'ملفات سرية 001 - 005' },
+  { id:'letter', icon:'🤝', title:'رسالة الجدعان', sub:'كلمة من القلب لابن عمتي' },
+  { id:'surprise', icon:'🎁', title:'المفاجأة الأخيرة', sub:'صندوق الهدايا والاحتفال' }
+];
+
+const PHOTO_CAPS = [
+  'أول لقطة والهيبة شغالة لوحدها 😎',
+  'هنا كان بيقول أنا جاهز ولسه بيلبس 😂',
+  'نظرة خبير الفتي قبل أي اجتماع 🧐',
+  'ميدو في مهمة دبلوماسية عاجلة 📞',
+  'ابتسامة تكسب أي قضية رخامة 🔥',
+  'تليفونه مقفول حتى على أقرب الناس 🔒',
+  'لقطة أرشيفية لا تُقدّر بثمن 🏆',
+  'الجدعنة حاضرة والتركيز صفر 😂',
+  'آخر صورة قبل جدول الأعمال الدولي ✈️',
+  'نسخة واحدة ومفيش بديل فعلاً 👑'
+];
+
+const MINISTRY_QUOTES = [
+  'أخويا اللي معاه أرقام بنات مصر كلها ومش عايز يديني رقم واحد 😂.',
+  'أخويا اللي عامل شبكة علاقات أوسع من شبكة المحمول.',
+  'ميدو مش بيصاحب بنات مصر.. ميدو عامل معاهم تعداد سكاني.',
+  'تليفونه لو اتفتح محتاج لجنة جرد.',
+  'معاه أرقام أكتر من دليل التليفونات، ولما أطلب رقم يقولي معنديش.',
+  'كل يوم حكاية وكل حكاية بطلة جديدة.',
+  'لو سألت ميدو تعرف مين؟ يقولك استنى أفتكر الاسم بس.',
+  'سفير العلاقات العاطفية في جمهورية مصر العربية.',
+  'صاحب الخبرة الطويلة في الكلام والقصيرة في الطول.',
+  'ميدو مش بيرد على الرسائل.. ميدو عنده جدول أعمال دولي.'
+];
+
+const ARCHIVE_FILES = [
+  ['ملف رقم 001', 'جاري تحديث البيانات.'],
+  ['ملف رقم 002', 'تم إغلاق الملف لأسباب غير معروفة.'],
+  ['ملف رقم 003', 'الموضوع تحت الدراسة.'],
+  ['ملف رقم 004', 'ممنوع الاقتراب من هاتف ميدو.'],
+  ['ملف رقم 005', 'المعلومات سرية للغاية.']
+];
+
+const AWARDS = [
+  'جائزة ملك الرخامة',
+  'جائزة أسرع ضحكة',
+  'جائزة خبير الفتي',
+  'جائزة ابن الأصول',
+  'جائزة العلاقات الدولية',
+  'جائزة أكثر شخص يرفض إعارة الأرقام',
+  'جائزة أسطورة العيلة'
+];
+
+const SCANDALS = [
+  'تم رصد كائن بيقول أنا جاي ولسه ملبسش.',
+  'نسبة الثقة بالنفس أعلى من توقعات البورصة.',
+  'مطلوب للتحقيق في قضية رخامة من الدرجة الأولى.',
+  'آخر ظهور: بيشرح حاجة هو نفسه مش فاهمها.',
+  'التعامل مع ميدو قد يسبب ضحكًا مفاجئًا.',
+  'ممنوع استعارة تليفونه دون تصريح رسمي.'
+];
+
+const METERS = [
+  ['الهيبة', 97, '97%'],
+  ['الجدعنة', 100, '100%'],
+  ['الرخامة', 100, '999%'],
+  ['الفتي', 100, 'خارج التصنيف'],
+  ['العلاقات العامة', 100, 'غير محدودة']
+];
+
+const BROTHER_LETTER = 'بص يا محمد، مهما اتريقنا على بعض ومهما حصل بينا من مواقف، إنت مش مجرد ابن عمتي، إنت صاحبي وأخويا. ربنا يديم ضحكتك وجدعنتك، ويكتبلك كل خير وفرحة. وخليك فاكر إن مهما الدنيا لفت بينا، هتفضل ليك معزة كبيرة عندي. بس برضه هتفضل الأزعة بتاعنا 😂❤️.';
+
+// WebAudio subtle click sound
+let audioCtx;
+function clickSound(){
+  try{
+    audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'triangle'; o.frequency.value = 520;
+    g.gain.value = 0.03;
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.045);
+  }catch(_){}
+}
+
+// Canvas subtle ambient particles
+const cv = $('#sky'), ctx = cv.getContext('2d');
+let sparks = [];
+function spawnSparks(n=18){
+  for(let i=0;i<n;i++){
+    sparks.push({
+      x: Math.random()*innerWidth,
+      y: innerHeight + Math.random()*80,
+      vy: 0.45 + Math.random()*1.1,
+      r: 1.4 + Math.random()*2.6,
+      a: 0.18 + Math.random()*0.35,
+      gold: Math.random() > 0.35
+    });
+  }
+}
+function loopCanvas(){
+  if(cv.width !== innerWidth || cv.height !== innerHeight){ cv.width = innerWidth; cv.height = innerHeight; }
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(sparks.length < 18 && Math.random() < 0.06) spawnSparks(1);
+  sparks = sparks.filter(p => (p.y -= p.vy) > -20);
+  for(const p of sparks){
+    ctx.globalAlpha = p.a;
+    ctx.fillStyle = p.gold ? '#d5b472' : '#b85460';
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2); ctx.fill();
+  }
+  requestAnimationFrame(loopCanvas);
+}
+loopCanvas();
+
+// Countdown
+function updateCountdown(){
+  const now = new Date();
+  let target = new Date(now.getFullYear(), CONFIG.birthdayMonth - 1, CONFIG.birthdayDay, 0, 0, 0);
+  if(target < now) target = new Date(now.getFullYear() + 1, CONFIG.birthdayMonth - 1, CONFIG.birthdayDay, 0, 0, 0);
+  const diff = Math.max(0, target - now);
+  const s = Math.floor(diff / 1000);
+  $('#cdDays').textContent = Math.floor(s / 86400);
+  $('#cdHours').textContent = Math.floor((s % 86400) / 3600);
+  $('#cdMins').textContent = Math.floor((s % 3600) / 60);
+  $('#cdSecs').textContent = s % 60;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Gate
+function normPass(v){
+  return v.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+    .replace(/[\s\u200e\u200f]/g,'')
+    .replace(/[-.\\]/g,'/')
+    .replace(/\b0+(?=\d)/g,'');
+}
+$('#go').onclick = () => {
+  clickSound();
+  const val = normPass($('#pw').value);
+  if(val !== '1/12'){
+    $('#err').textContent = 'غلط يا نجم! الباسورد 1/12.. جرب تاني 😂';
+    return;
+  }
+  $('#err').textContent = '';
+  $('#gate').hidden = true;
+  $('#site').hidden = false;
+  $('#menuBtn').hidden = false;
+  $('#musicBtn').hidden = false;
+  $('#toTop').hidden = false;
+  spawnSparks(28);
+  song.currentTime = 0;
+  song.volume = parseFloat($('#musicVol').value || '0.7');
+  song.play().then(() => {
+    $('#eq').classList.add('on');
+    $('#toggleMusic').textContent = 'إيقاف';
+    $('#musicStatus').textContent = 'شغال الآن (mahragan.mp3)';
+  }).catch(() => {
+    $('#musicStatus').textContent = 'ضع ملف mahragan.mp3 بجوار index.html للتشغيل';
+  });
+};
+$('#pw').onkeydown = e => { if(e.key === 'Enter') $('#go').click(); };
+
+// Music (no autoplay)
+const song = $('#song');
+function syncMusicUI(playing){
+  $('#eq').classList.toggle('on', playing);
+  $('#toggleMusic').textContent = playing ? 'إيقاف' : 'تشغيل';
+  if(playing) $('#musicStatus').textContent = 'شغال الآن (mahragan.mp3)';
+}
+song.addEventListener('play', () => syncMusicUI(true));
+song.addEventListener('pause', () => {
+  syncMusicUI(false);
+  if($('#musicStatus').textContent.startsWith('شغال')) $('#musicStatus').textContent = 'متوقف مؤقتًا';
+});
+
+function toggleSong(){
+  clickSound();
+  if(song.paused){
+    song.play().then(() => syncMusicUI(true)).catch(() => {
+      $('#musicStatus').textContent = 'ضع ملف mahragan.mp3 بجوار index.html للتشغيل';
+    });
+  } else {
+    song.pause();
+  }
+}
+$('#toggleMusic').onclick = toggleSong;
+$('#musicBtn').onclick = toggleSong;
+$('#musicVol').oninput = e => { song.volume = parseFloat(e.target.value); };
+$('#hideMusic').onclick = () => {
+  clickSound();
+  const p = $('#musicPanel');
+  p.hidden = !p.hidden;
+  $('#hideMusic').textContent = p.hidden ? 'إظهار' : 'إخفاء';
+};
+
+// Build stacked cards & drawer (each icon opens independently)
+const iconsEl = $('#icons'), drawerList = $('#drawerList');
+SECTIONS.forEach((sec, idx) => {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.dataset.sectionId = sec.id;
+  btn.innerHTML = `<span>${sec.icon}</span><div>${sec.title}</div><small>${sec.sub}</small>`;
+  btn.onclick = () => { clickSound(); openSection(idx); };
+  iconsEl.append(btn);
+
+  const d = document.createElement('button');
+  d.type = 'button';
+  d.className = 'drawer-link';
+  d.textContent = `${sec.icon} ${sec.title}`;
+  d.onclick = () => { clickSound(); closeDrawer(); openSection(idx); };
+  drawerList.append(d);
+});
+
+// Drawer controls
+function openDrawer(){ $('#drawer').hidden = false; $('#drawerBackdrop').hidden = false; }
+function closeDrawer(){ $('#drawer').hidden = true; $('#drawerBackdrop').hidden = true; }
+$('#menuBtn').onclick = () => { clickSound(); openDrawer(); };
+$('#drawerBackdrop').onclick = closeDrawer;
+
+// Photo SVG fallback
+function fallbackPhoto(i){
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+    <rect width="400" height="500" fill="#18141d"/>
+    <rect x="18" y="18" width="364" height="464" rx="22" fill="none" stroke="#d5b472" stroke-opacity="0.5" stroke-width="2"/>
+    <text x="200" y="210" text-anchor="middle" font-size="64">☠️</text>
+    <text x="200" y="275" text-anchor="middle" fill="#d5b472" font-family="Cairo,sans-serif" font-size="26" font-weight="700">photo${i}.jpg</text>
+    <text x="200" y="315" text-anchor="middle" fill="#bfb4a3" font-family="Cairo,sans-serif" font-size="16">ملف ميدو - خانة ${i}</text>
+  </svg>`;
+  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+}
+
+// Modal renderer (standalone per icon, no chaining)
+const modal = $('#modal');
+
+function openSection(idx){
+  const sec = SECTIONS[idx];
+  if(!sec) return;
+  if(modal.open) modal.close();
+  modal.dataset.activeSection = sec.id;
+  $('#modalTitle').textContent = `${sec.icon} ${sec.title}`;
+  $('#modalBody').innerHTML = renderSection(sec.id);
+  modal.showModal();
+  $('#modalBody').scrollTop = 0;
+  bindDynamicActions(sec.id);
+}
+
+function renderSection(id){
+  if(id === 'card'){
+    return `<div class="card-grid two">
+      <div class="info-card"><b>الاسم</b>محمد رضا</div>
+      <div class="info-card"><b>اللقب</b>ميدو</div>
+      <div class="info-card"><b>تاريخ الميلاد</b>1/12</div>
+      <div class="info-card"><b>الرتبة</b>أسطورة العيلة</div>
+      <div class="info-card"><b>الحالة</b>متاح للرخامة 24 ساعة</div>
+      <div class="info-card"><b>التصنيف</b>نسخة واحدة ومفيش بديل</div>
+    </div>
+    <p style="margin-top:14px;color:var(--gold);font-weight:700;text-align:center">«مش بالطول يا صاحبي.. دي بالحضور، وميدو عامل شغل مش طبيعي».</p>`;
+  }
+  if(id === 'album'){
+    let cards = '';
+    for(let i=1;i<=10;i++){
+      const cap = PHOTO_CAPS[i-1] || `صورة ${i}`;
+      cards += `<div class="photo-card">
+        <div class="photo-frame" data-photo="${i}">
+          <img src="photo${i}.jpg" alt="photo${i}" onerror="this.src=fallbackPhoto(${i})">
+        </div>
+        <div class="photo-cap">${cap}</div>
+      </div>`;
+    }
+    return `<div class="album-grid">${cards}</div>`;
+  }
+  if(id === 'cinema'){
+    return `<video id="vidPlayer" class="player" src="friend-video.mp4" controls playsinline preload="metadata"></video>
+    <div class="vid-controls">
+      <button id="vidPlay" type="button">▶ تشغيل / إيقاف</button>
+      <button id="vidMute" type="button">🔇 كتم</button>
+      <input id="vidVol" type="range" min="0" max="1" step="0.05" value="0.8">
+      <button id="vidFs" type="button">⛶ ملء الشاشة</button>
+    </div>
+    <p id="vidNote" style="font-size:13px;color:var(--muted);margin-top:8px">ضع ملف friend-video.mp4 في نفس مجلد المشروع لتشغيل الفيديو.</p>`;
+  }
+  if(id === 'awards'){
+    return `<div class="card-grid two">${AWARDS.map(a => `<div class="info-card" style="border-color:var(--gold);background:linear-gradient(145deg,rgba(213,180,114,.14),rgba(0,0,0,.35))"><b>🏅 ${a}</b><span style="font-size:13px;color:var(--muted)">معتمدة رسميًا من لجنة ميدو</span></div>`).join('')}</div>`;
+  }
+  if(id === 'scandals'){
+    return `<div class="card-grid">${SCANDALS.map((s,i) => `<div class="info-card"><b>بلاغ #${i+1}</b>${s}</div>`).join('')}</div>`;
+  }
+  if(id === 'prestige'){
+    return METERS.map(([label, pct, txt]) => `<div class="meter-row">
+      <div style="display:flex;justify-content:space-between"><span>${label}</span><b style="color:var(--gold)">${txt}</b></div>
+      <div class="meter-bar"><div class="meter-fill" data-w="${pct}"></div></div>
+    </div>`).join('');
+  }
+  if(id === 'vip'){
+    return `<div class="vip-card">
+      <div style="font-size:2.4rem">👑</div>
+      <div style="font-size:1.5rem;font-weight:900;color:var(--gold);letter-spacing:1px">MOHAMED REDA</div>
+      <div style="font-size:1.05rem;font-weight:700;margin:4px 0">AL AZA3A</div>
+      <div style="font-size:.9rem;color:var(--muted)">MEMBER NO. 001 • VERY IMPORTANT PERSON</div>
+    </div>`;
+  }
+  if(id === 'ministry'){
+    return `<div class="ministry-seal">
+      <span style="font-size:1.6rem">🦅</span>
+      <span style="font-size:11px;color:var(--gold);font-weight:700">جمهورية ميدو</span>
+    </div>
+    <h3 style="margin:0;color:var(--gold);text-align:center">وزارة العلاقات الخارجية لميدو</h3>
+    <p style="color:var(--muted);text-align:center;font-size:14px">الجهة المسؤولة عن إدارة العلاقات والمحادثات والاتصالات الدولية داخل جمهورية ميدو.</p>
+    <div class="card-grid">${MINISTRY_QUOTES.map(q => `<div class="info-card">${q}</div>`).join('')}</div>
+    <div class="stamp-badge">تم اعتماد محمد رضا سفيرًا للعلاقات النسائية.. مع حظر إعارة الأرقام لابن عمته</div>`;
+  }
+  if(id === 'archive'){
+    return `<div class="info-card" style="margin-bottom:12px;text-align:center">
+      <b>عدد العلاقات التي يتحدث عنها ميدو</b>
+      <span style="font-size:1.6rem;color:var(--gold);font-weight:900">${CONFIG.relationsCount}</span>
+    </div>
+    <div class="card-grid">${ARCHIVE_FILES.map(([k,v]) => `<div class="info-card"><b>${k}</b>${v}</div>`).join('')}</div>`;
+  }
+  if(id === 'letter'){
+    return `<div class="info-card" style="line-height:2;font-size:1.05rem">${BROTHER_LETTER}</div>`;
+  }
+  return `<div style="text-align:center;padding:12px 0">
+    <div style="font-size:3.2rem">🎉</div>
+    <p style="color:var(--gold);font-size:1.25rem;font-weight:800">كل سنة وإنت طيب يا أسطورة العيلة ❤️</p>
+    <button id="modalConfetti" type="button">إطلاق احتفال إضافي ✨</button>
+  </div>`;
+}
+
+function bindDynamicActions(id){
+  if(id === 'album'){
+    document.querySelectorAll('[data-photo]').forEach(el => {
+      el.onclick = () => {
+        const i = Number(el.dataset.photo);
+        const img = el.querySelector('img');
+        $('#lbTitle').textContent = `photo${i}.jpg`;
+        $('#lbImg').src = img ? img.src : fallbackPhoto(i);
+        $('#lbCap').textContent = PHOTO_CAPS[i-1] || '';
+        $('#lightbox').showModal();
+      };
+    });
+  }
+  if(id === 'cinema'){
+    const v = $('#vidPlayer');
+    if(v){
+      v.addEventListener('play', () => { song.pause(); $('#eq').classList.remove('on'); });
+      $('#vidPlay').onclick = () => v.paused ? v.play().catch(()=>{}) : v.pause();
+      $('#vidMute').onclick = () => { v.muted = !v.muted; $('#vidMute').textContent = v.muted ? '🔊 إلغاء الكتم' : '🔇 كتم'; };
+      $('#vidVol').oninput = e => { v.volume = parseFloat(e.target.value); };
+      $('#vidFs').onclick = () => { if(v.requestFullscreen) v.requestFullscreen().catch(()=>{}); };
+    }
+  }
+  if(id === 'prestige'){
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.meter-fill').forEach(el => { el.style.width = el.dataset.w + '%'; });
+    });
+  }
+  if(id === 'surprise'){
+    const b = $('#modalConfetti');
+    if(b) b.onclick = () => { clickSound(); spawnSparks(35); };
+  }
+}
+
+
+$('#closeModal').onclick = () => {
+  clickSound();
+  const v = $('#vidPlayer');
+  if(v) v.pause();
+  delete modal.dataset.activeSection;
+  modal.close();
+};
+$('#closeLb').onclick = () => { clickSound(); $('#lightbox').close(); };
+
+// Surprise button on main page
+$('#surpriseBtn').onclick = () => {
+  clickSound();
+  const box = $('#giftBox');
+  box.hidden = false;
+  spawnSparks(40);
+  const msg = 'كل سنة وإنت طيب يا أسطورة العيلة ❤️';
+  const el = $('#surpriseText');
+  el.textContent = '';
+  let i = 0;
+  const iv = setInterval(() => {
+    el.textContent += msg[i++];
+    if(i >= msg.length) clearInterval(iv);
+  }, 45);
+};
+
+// Share & Top & EN toggle
+$('#shareBtn').onclick = async () => {
+  clickSound();
+  const url = location.href;
+  try{
+    if(navigator.share) await navigator.share({ title:'AZA3A LEGEND', url });
+    else { await navigator.clipboard?.writeText(url); alert('تم نسخ رابط الموقع'); }
+  }catch(_){}
+};
+$('#toTop').onclick = () => { clickSound(); window.scrollTo({ top:0, behavior:'smooth' }); };
+
+let isEn = false;
+$('#langBtn').onclick = () => {
+  clickSound();
+  isEn = !isEn;
+  $('#langBtn').textContent = isEn ? 'AR' : 'EN';
+  $('#shareBtn').textContent = isEn ? 'Share' : 'مشاركة';
+  $('#menuBtn').textContent = isEn ? '☰ Sections' : '☰ الأقسام';
+};
+</script>
+</body>
+</html>
